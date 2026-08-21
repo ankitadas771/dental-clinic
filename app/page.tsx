@@ -95,7 +95,7 @@ const testimonials = [
     location: "Garia Station Road",
     service: "Single-Visit Root Canal",
     review:
-      "I was terrified of getting a root canal due to past experiences, but Dr. Goutam Roy made the whole process completely painless. He explained every step clearly. Highly recommended for anyone in Garia!",
+      "I was terrified of getting a root canal due to past experiences, but Dr. Gautam Roy made the whole process completely painless. He explained every step clearly. Highly recommended for anyone in Garia!",
   },
   {
     name: "Sampa Banerjee",
@@ -149,7 +149,7 @@ export default function Page() {
   function submitBooking(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const message = `*NEW APPOINTMENT REQUEST - DENTAL CLINIC BY DOC GOUTAM ROY*\n*Patient Name:* ${form.get("name")}\n*Phone:* ${form.get("phone")}\n*Reason:* ${form.get("reason")}\n*Preferred Date:* ${form.get("date")}\n*Slot:* ${form.get("slot")}\n*Location:* Kalibazar, Garia`;
+    const message = `*NEW APPOINTMENT REQUEST - DENTAL CLINIC BY DOC Gautam ROY*\n*Patient Name:* ${form.get("name")}\n*Phone:* ${form.get("phone")}\n*Reason:* ${form.get("reason")}\n*Preferred Date:* ${form.get("date")}\n*Slot:* ${form.get("slot")}\n*Location:* Kalibazar, Garia`;
     window.open(
       `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
       "_blank",
@@ -186,7 +186,7 @@ export default function Page() {
               <ShieldCheck />
             </span>
             <span>
-              Dental Clinic <small>by Dr. Goutam Roy</small>
+              Dental Clinic <small>by Dr. Gautam Roy</small>
             </span>
           </a>
           <nav
@@ -234,7 +234,7 @@ export default function Page() {
             <div className="hero-doctor-photo">
               <img
                 src="/smile.jpg"
-                alt="Dr. Goutam Roy smiling in his dental clinic"
+                alt="Dr. Gautam Roy smiling in his dental clinic"
                 style={{ transform: 'scale(1.15)', transformOrigin: 'center' }}
               />
               <span className="hero-photo-badge">
@@ -369,11 +369,11 @@ export default function Page() {
           <div className="doctor-photo">
             <img
               src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=85"
-              alt="Dr. Goutam Roy smiling in his dental clinic"
+              alt="Dr. Gautam Roy smiling in his dental clinic"
             />
             <div className="photo-caption">
               <b>“Your comfort comes first.”</b>
-              <span>— Dr. Goutam Roy</span>
+              <span>— Dr. Gautam Roy</span>
             </div>
           </div>
           <div className="doctor-copy">
@@ -382,7 +382,7 @@ export default function Page() {
               Your Smile. <em>Our Responsibility.</em>
             </h2>
             <p>
-              Dr. Goutam Roy brings more than 15 years of experience to every
+              Dr. Gautam Roy brings more than 15 years of experience to every
               appointment. His approach is simple: listen carefully, explain
               clearly, and treat only what you need.
             </p>
@@ -583,7 +583,7 @@ export default function Page() {
               <p>
                 <MapPin />
                 <span>
-                  <b>Dental Clinic by Doc Goutam Roy</b>Mrittika, Ramkrishna Nagar Rd, Pearabagan, Kamdahari, Rajpur Sonarpur, West Bengal 700153
+                  <b>Dental Clinic by Doc Gautam Roy</b>Mrittika, Ramkrishna Nagar Rd, Pearabagan, Kamdahari, Rajpur Sonarpur, West Bengal 700153
                 </span>
               </p>
               <p>
@@ -627,7 +627,7 @@ export default function Page() {
               <ShieldCheck />
             </span>
             <span>
-              Dental Clinic <small>by Doc Goutam Roy</small>
+              Dental Clinic <small>by Doc Gautam Roy</small>
             </span>
           </div>
           <p>
@@ -641,7 +641,7 @@ export default function Page() {
             <a href={`tel:${phone.replaceAll(" ", "")}`}>Contact</a>
           </div>
           <small className="copyright">
-            © 2025 Dental Clinic by Doc Goutam Roy. All rights reserved.
+            © 2025 Dental Clinic by Doc Gautam Roy. All rights reserved.
           </small>
         </div>
       </footer>
