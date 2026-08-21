@@ -186,7 +186,7 @@ export default function Page() {
               <ShieldCheck />
             </span>
             <span>
-              Dental Clinic <small>by Doc Goutam Roy</small>
+              Dental Clinic <small>by Dr. Goutam Roy</small>
             </span>
           </a>
           <nav
