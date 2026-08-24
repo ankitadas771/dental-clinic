@@ -5,11 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
-  CalendarDays,
   Check,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   HeartPulse,
   MapPin,
@@ -18,38 +15,48 @@ import {
   Phone,
   ShieldCheck,
   Sparkles,
-  Star,
   Stethoscope,
   X,
   Zap,
 } from "lucide-react";
 
-const phone = "+91 98300 00000";
-const whatsappNumber = "919830000000";
+const phone = "+91 8617777344";
+const whatsappNumber = "9830288755";
+
 const reasons = [
   "Tooth Pain / Emergency",
   "Root Canal",
-  "Implants & Dentures",
+  "Dentures",
   "Teeth Whitening",
   "General Checkup",
 ];
+
 const services = [
   {
-    title: "Single-Visit Painless Root Canal",
-    short: "Root Canal Therapy",
+    title: "R.C.T (Root Canal Treatment) & Crowning",
+    short: "Root Canal",
     description:
-      "High-precision rotary micro-endodontics for quick pain relief without multiple visits.",
+      "Gentle, single-visit root canal treatment with modern rotary technology and local anesthesia for a painless experience.",
     badge: "Most Requested",
-    duration: "45 Mins",
+    duration: "4 Visits",
     icon: Zap,
   },
   {
-    title: "Dental Implants & Fixed Teeth",
-    short: "Implants & Fixed Teeth",
+    title: "Orthodontia (Correction of malaligned teeth)",
+    short: "Orthodontia",
     description:
-      "Natural-looking, permanent tooth replacement using biocompatible titanium implants.",
+      "Straighten teeth and correct bite issues with clear aligners or braces for a confident smile.",
+    badge: "Handled With Care",
+    duration: "Custom",
+    icon: Zap,
+  },
+  {
+    title: "Fixed Teeth (Crown & Bridge)",
+    short: "Fixed Teeth",
+    description:
+      "Custom-fitted crowns and bridges for a natural-looking smile.",
     badge: "Permanent Solution",
-    duration: "2–3 Visits",
+    duration: "Custom",
     icon: ShieldCheck,
   },
   {
@@ -62,7 +69,7 @@ const services = [
     icon: Sparkles,
   },
   {
-    title: "Full & Partial Dentures",
+    title: "Full & Partial Dentures (Both Indian & Imported)",
     short: "Dentures",
     description:
       "Custom-fitted, lightweight dentures designed for comfortable chewing and natural facial structure.",
@@ -80,7 +87,7 @@ const services = [
     icon: Stethoscope,
   },
   {
-    title: "Scaling, Polishing & Gum Care",
+    title: "Scaling & Gum Care",
     short: "Gum Care",
     description:
       "Deep ultrasonic cleaning to remove plaque, prevent bad breath, and stop gum bleeding.",
@@ -89,33 +96,11 @@ const services = [
     icon: Check,
   },
 ];
-const testimonials = [
-  {
-    name: "Anirban Sengupta",
-    location: "Garia Station Road",
-    service: "Single-Visit Root Canal",
-    review:
-      "I was terrified of getting a root canal due to past experiences, but Dr. Gautam Roy made the whole process completely painless. He explained every step clearly. Highly recommended for anyone in Garia!",
-  },
-  {
-    name: "Sampa Banerjee",
-    location: "Kalibazar, Garia",
-    service: "Dental Implants & Dentures",
-    review:
-      "Got full upper implants done for my mother. Dr. Roy treated us with extreme patience and care. The clinic in Kalibazar is spotless, clean, and uses very modern machinery.",
-  },
-  {
-    name: "Debolina Mukherjee",
-    location: "Patuli, Kolkata",
-    service: "Teeth Whitening & Polishing",
-    review:
-      "Booked an appointment through WhatsApp and got a slot instantly without any waiting time. Dr. Roy is extremely polite and does not suggest unnecessary treatments.",
-  },
-];
+
 const faqs = [
   [
     "How quickly can I be seen for a dental emergency?",
-    "We keep same-day slots available for urgent tooth pain, swelling, and broken teeth. WhatsApp us and we will confirm the earliest suitable appointment.",
+    "We keep slots available for urgent tooth pain, swelling, and broken teeth. WhatsApp us and we will confirm the earliest appointment.",
   ],
   [
     "Is a root canal really painless?",
@@ -140,31 +125,86 @@ export default function Page() {
   const [selectedService, setSelectedService] = useState("General Checkup");
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
-  const [slide, setSlide] = useState(0);
+
+  // Booking Slot State (Evening Only)
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+
+  // Helper to determine day & clinic location based on schedule (6 PM - 9 PM)
+  const getSlotDetails = (dateStr: string) => {
+    if (!dateStr) return { dayName: "", dayIndex: -1, clinicName: "", clinicAddress: "" };
+
+    const [year, month, day] = dateStr.split("-").map(Number);
+    const dateObj = new Date(year, month - 1, day);
+    const dayIndex = dateObj.getDay(); // 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed, 4 = Thu, 5 = Fri, 6 = Sat
+    const dayNames = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ];
+
+    let clinicName = "Kalibazar (Mrittika Clinic)";
+    let clinicAddress = "Mrittika, Ramkrishna Nagar Rd, Pearabagan, Kamdahari, Rajpur Sonarpur, Kolkata 700153";
+
+    // Tue (2), Thu (4), Sat (6) -> Golf Green Medical Centre
+    if ([2, 4, 6].includes(dayIndex)) {
+      clinicName = "Golf Green Medical Centre";
+      clinicAddress = "Ph-IV A, Golf Green Complex, Kolkata 700095";
+    }
+
+    return {
+      dayName: dayNames[dayIndex],
+      dayIndex,
+      clinicName,
+      clinicAddress,
+    };
+  };
+
+  const { dayName, clinicName, clinicAddress } = getSlotDetails(selectedDate);
+
+  const eveningTimes = [
+    "6:00 PM",
+    "6:30 PM",
+    "7:00 PM",
+    "7:30 PM",
+    "8:00 PM",
+    "8:30 PM",
+  ];
 
   function openModal(service = "General Checkup") {
     setSelectedService(service);
     setOpenBooking(true);
   }
+
   function submitBooking(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const message = `*NEW APPOINTMENT REQUEST - DENTAL CLINIC BY DOC Gautam ROY*\n*Patient Name:* ${form.get("name")}\n*Phone:* ${form.get("phone")}\n*Reason:* ${form.get("reason")}\n*Preferred Date:* ${form.get("date")}\n*Slot:* ${form.get("slot")}\n*Location:* Kalibazar, Garia`;
+
+    const message = `*NEW APPOINTMENT REQUEST - DENTAL CLINIC BY Dr. Gautam Roy*\n*Patient Name:* ${form.get(
+      "name"
+    )}\n*Phone:* ${form.get("phone")}\n*Reason:* ${form.get(
+      "reason"
+    )}\n*Date:* ${selectedDate} (${dayName})\n*Slot:* Evening - ${selectedTime}\n*Clinic Location:* ${clinicName}\n*Address:* ${clinicAddress}`;
+
     window.open(
       `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
       "_blank",
-      "noopener,noreferrer",
+      "noopener,noreferrer"
     );
     setOpenBooking(false);
   }
 
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground pb-20 md:pb-0">
+      {/* Top Utility Bar */}
       <div className="utility-bar">
         <div className="shell flex items-center justify-between gap-4">
           <span>
-            <MapPin /> Kalibazar, Garia, Kolkata <i /> <Clock3 /> Mon–Sat: 9 AM
-            – 8 PM
+            <MapPin /> Kalibazar & Golf Green, Kolkata <i /> <Clock3 /> Evening Hours: 6:00 PM – 9:00 PM
           </span>
           <span className="hidden sm:flex items-center gap-4">
             <b className="emergency">
@@ -179,6 +219,8 @@ export default function Page() {
           </span>
         </div>
       </div>
+
+      {/* Header Navigation */}
       <header className="site-header">
         <div className="shell nav-wrap">
           <a href="#top" className="brand">
@@ -199,17 +241,11 @@ export default function Page() {
             <a href="#doctor" onClick={() => setMenuOpen(false)}>
               Meet Dr. Roy
             </a>
-            <a href="#stories" onClick={() => setMenuOpen(false)}>
-              Testimonials
-            </a>
-            <a href="#results" onClick={() => setMenuOpen(false)}>
-              Before & After
-            </a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>
               FAQ
             </a>
             <a href="#location" onClick={() => setMenuOpen(false)}>
-              Location
+              Locations
             </a>
           </nav>
           <button
@@ -228,6 +264,7 @@ export default function Page() {
         </div>
       </header>
 
+      {/* Hero Section */}
       <section className="hero" id="top">
         <div className="shell hero-grid">
           <div className="hero-doctor-intro">
@@ -235,22 +272,21 @@ export default function Page() {
               <img
                 src="/smile.jpg"
                 alt="Dr. Gautam Roy smiling in his dental clinic"
-                style={{ transform: 'scale(1.15)', transformOrigin: 'center' }}
+                style={{ transform: "scale(1.15)", transformOrigin: "center" }}
               />
               <span className="hero-photo-badge">
-                <ShieldCheck /> 15+ years of trusted care
+                <ShieldCheck /> 25+ years of trusted care
               </span>
             </div>
             <div className="hero-doctor-copy">
               <div className="eyebrow">
-                <span /> Visit us in Kalibazar, Garia
+                <span /> Kalibazar & Golf Green Clinics
               </div>
               <h1>
                 Your Smile. <em>Our Responsibility.</em>
               </h1>
               <p>
-                Thoughtful, painless dental care by the neighbourhood dentist
-                families across Kalibazar and Garia trust.
+                Thoughtful, painless dental care by Dr. Gautam Roy across two convenient locations in Garia and Golf Green.
               </p>
               <div className="hero-actions">
                 <a
@@ -277,7 +313,7 @@ export default function Page() {
                   <div className="stars">
                     ★★★★★ <strong>4.9/5</strong>
                   </div>
-                  <small>Loved by families across Garia</small>
+                  <small>Loved by families across Kolkata</small>
                 </div>
               </div>
             </div>
@@ -286,13 +322,14 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Trust Strip */}
       <section className="trust-strip">
         <div className="shell trust-grid">
           <div>
             <Award />
             <span>
-              <b>15+ years</b>
-              <small>of trusted care</small>
+              <b>25+ years</b>
+              <small>of trusted experience</small>
             </span>
           </div>
           <div>
@@ -306,19 +343,20 @@ export default function Page() {
             <HeartPulse />
             <span>
               <b>Gentle by design</b>
-              <small>care for anxious patients</small>
+              <small>painless procedures</small>
             </span>
           </div>
           <div>
             <MessageCircle />
             <span>
               <b>WhatsApp support</b>
-              <small>quick, clear replies</small>
+              <small>quick appointment booking</small>
             </span>
           </div>
         </div>
       </section>
 
+      {/* Services Section */}
       <section className="section" id="services">
         <div className="shell">
           <div className="section-heading">
@@ -327,8 +365,7 @@ export default function Page() {
               <h2>Everything your smile needs.</h2>
             </div>
             <p>
-              From a sudden toothache to a complete smile transformation, we
-              make every visit comfortable, transparent, and focused on you.
+              From root canals to orthodontia, we offer comprehensive dental care across both clinic locations.
             </p>
           </div>
           <div className="service-grid">
@@ -364,12 +401,13 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Doctor Section */}
       <section className="doctor-section" id="doctor">
         <div className="shell doctor-grid">
           <div className="doctor-photo">
             <img
               src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=85"
-              alt="Dr. Gautam Roy smiling in his dental clinic"
+              alt="Dr. Gautam Roy"
             />
             <div className="photo-caption">
               <b>“Your comfort comes first.”</b>
@@ -382,22 +420,20 @@ export default function Page() {
               Your Smile. <em>Our Responsibility.</em>
             </h2>
             <p>
-              Dr. Gautam Roy brings more than 15 years of experience to every
-              appointment. His approach is simple: listen carefully, explain
-              clearly, and treat only what you need.
+              Dr. Gautam Roy brings 25+ years of clinical experience. He practices in the evening at Kalibazar (Mrittika) and Golf Green Medical Centre.
             </p>
             <div className="credentials">
               <div>
-                <b>15+</b>
+                <b>25+</b>
                 <span>Years of experience</span>
               </div>
               <div>
-                <b>BDS, MDS</b>
-                <span>Advanced clinical training</span>
+                <b>BDS (CAL)</b>
+                <span>Consultant Dental Surgeon</span>
               </div>
               <div>
-                <b>2,000+</b>
-                <span>Smiles cared for</span>
+                <b>2 Clinics</b>
+                <span>Kalibazar & Golf Green</span>
               </div>
             </div>
             <ul>
@@ -408,7 +444,7 @@ export default function Page() {
                 <Check /> Modern, hygienic clinic environment
               </li>
               <li>
-                <Check /> No surprise treatments or costs
+                <Check /> Transparent pricing with no hidden costs
               </li>
             </ul>
             <button className="text-button" onClick={() => openModal()}>
@@ -418,118 +454,14 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section results-section" id="results">
-        <div className="shell">
-          <div className="section-heading centered">
-            <div>
-              <div className="eyebrow">Real treatment outcomes</div>
-              <h2>Small changes. Big confidence.</h2>
-            </div>
-            <p>
-              Every smile tells a different story. See the kind of thoughtful,
-              natural results we work towards together.
-            </p>
-          </div>
-          <div className="results-card">
-            <div 
-  className="result-image overflow-hidden rounded-2xl relative" 
-  style={{ width: "100%", minHeight: "550px" }}
->
-  <img
-    src={slide === 0 ? "/lady2.png" : "/man.png"}
-    alt="Dental treatment result"
-    style={{
-      width: "100%",
-      height: "100%",
-      objectFit: "contain",
-      objectPosition: "center"
-    }}
-  />
-              <div className="result-label before">Before</div>
-              <div className="result-label after">After</div>
-              <div className="slider-controls">
-                <button
-                  aria-label="Previous result"
-                  onClick={() => setSlide((slide + 1) % 2)}
-                >
-                  <ChevronLeft />
-                </button>
-                <button
-                  aria-label="Next result"
-                  onClick={() => setSlide((slide + 1) % 2)}
-                >
-                  <ChevronRight />
-                </button>
-              </div>
-            </div>
-            <div className="result-copy">
-              <span className="result-number">0{slide + 1} / 02</span>
-              <h3>
-                {slide === 0
-                  ? "A brighter, more confident smile"
-                  : "Comfort restored, naturally"}
-              </h3>
-              <p>
-                {slide === 0
-                  ? "Professional whitening and edge bonding helped this patient feel ready for every photograph."
-                  : "A carefully planned fixed-tooth treatment restored function while keeping the smile beautifully natural."}
-              </p>
-              <div className="result-meta">
-                <span>
-                  <Check /> Personalized plan
-                </span>
-                <span>
-                  <Check /> Natural-looking finish
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="stories-section" id="stories">
-        <div className="shell">
-          <div className="section-heading centered">
-            <div>
-              <div className="eyebrow">Patient stories</div>
-              <h2>Kind words from our community.</h2>
-            </div>
-          </div>
-          <div className="testimonial-grid">
-            {testimonials.map((item) => (
-              <article className="testimonial" key={item.name}>
-                <div className="stars">★★★★★</div>
-                <p>“{item.review}”</p>
-                <div className="testimonial-foot">
-                  <div className="person-avatar">
-                    {item.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </div>
-                  <div>
-                    <b>{item.name}</b>
-                    <small>{item.location}</small>
-                  </div>
-                  <span className="verified">
-                    <Check /> Verified patient
-                  </span>
-                </div>
-                <small className="service-tag">{item.service}</small>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      {/* FAQ Section */}
       <section className="section faq-section" id="faq">
         <div className="shell faq-grid">
           <div>
             <div className="eyebrow">Good to know</div>
             <h2>Questions, answered.</h2>
             <p>
-              We want you to feel informed and at ease before you step through
-              our doors.
+              We want you to feel informed and at ease before you step through our doors.
             </p>
             <button className="button button-green" onClick={() => openModal()}>
               Ask us on WhatsApp <WhatsAppIcon />
@@ -562,34 +494,37 @@ export default function Page() {
         </div>
       </section>
 
+      {/* LOCATION 1: KALIBAZAR (MRITTIKA) */}
       <section className="location-section" id="location">
         <div className="shell location-grid">
           <div className="map-placeholder overflow-hidden p-0 h-[380px] w-full rounded-2xl">
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.3990277462754!2d88.38199327528658!3d22.451634637393024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02719662aa76a5%3A0xcd096aa9730d4f11!2sMrittika%2C%20Ramkrishna%20Nagar%20Rd%2C%20Pearabagan%2C%20Kamdahari%2C%20Rajpur%20Sonarpur%2C%20West%20Bengal%20700153!5e0!3m2!1sen!2sin!4v1787296495362!5m2!1sen!2sin"
-    width="100%"
-    height="100%"
-    style={{ border: 0 }}
-    allowFullScreen
-    loading="lazy"
-    referrerPolicy="strict-origin-when-cross-origin"
-  />
-</div>
-          
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.3990277462754!2d88.38199327528658!3d22.451634637393024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02719662aa76a5%3A0xcd096aa9730d4f11!2sMrittika%2C%20Ramkrishna%20Nagar%20Rd%2C%20Pearabagan%2C%20Kamdahari%2C%20Rajpur%20Sonarpur%2C%20West%20Bengal%20700153!5e0!3m2!1sen!2sin!4v1787296495362!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+
           <div className="location-copy">
-            <div className="eyebrow">Come say hello</div>
-            <h2>Right where Garia feels like home.</h2>
+            <div className="eyebrow">Kalibazar Clinic</div>
+            <h2>Mrittika Clinic, Garia</h2>
             <div className="location-details">
               <p>
                 <MapPin />
                 <span>
-                  <b>Dental Clinic by Doc Gautam Roy</b>Mrittika, Ramkrishna Nagar Rd, Pearabagan, Kamdahari, Rajpur Sonarpur, West Bengal 700153
+                  <b>Dental Clinic by Dr. Gautam Roy</b>Mrittika, Ramkrishna
+                  Nagar Rd, Pearabagan, Kamdahari, Rajpur Sonarpur, West Bengal
+                  700153
                 </span>
               </p>
               <p>
                 <Clock3 />
                 <span>
-                  <b>Clinic hours</b>Monday – Saturday, 9 AM – 8 PM
+                  <b>Evening Hours</b>Monday, Wednesday, Friday, Sunday: 6:00 PM – 9:00 PM
                 </span>
               </p>
               <p>
@@ -601,25 +536,73 @@ export default function Page() {
               </p>
             </div>
             <div className="hero-actions">
-             <a
-  className="button button-navy"
-  href="https://www.google.com/maps/place/Mrittika,+Ramkrishna+Nagar+Rd,+Pearabagan,+Kamdahari,+Rajpur+Sonarpur,+West+Bengal+700153/@22.4516346,88.3819933,17z"
-  target="_blank"
-  rel="noreferrer"
->
-  Get directions <ArrowRight />
-</a>
-              <button
-                className="button button-outline"
-                onClick={() => openModal()}
+              <a
+                className="button button-navy"
+                href="https://www.google.com/maps/place/Mrittika,+Ramkrishna+Nagar+Rd,+Pearabagan,+Kamdahari,+Rajpur+Sonarpur,+West+Bengal+700153/@22.4516346,88.3819933,17z"
+                target="_blank"
+                rel="noreferrer"
               >
-                Book a visit
-              </button>
+                Get directions <ArrowRight />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
+      {/* LOCATION 2: GOLF GREEN MEDICAL CENTRE */}
+      <section className="location-section" id="golfgreen" style={{ paddingTop: 0 }}>
+        <div className="shell location-grid">
+          <div className="map-placeholder overflow-hidden p-0 h-[380px] w-full rounded-2xl">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3686.273188981442!2d88.3615!3d22.4947!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02712555555555%3A0x123456789abcdef!2sGolf%20Green%20Medical%20Centre!5e0!3m2!1sen!2sin!4v1787296495362!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+
+          <div className="location-copy">
+            <div className="eyebrow">Golf Green Clinic</div>
+            <h2>Golf Green Medical Centre</h2>
+            <div className="location-details">
+              <p>
+                <MapPin />
+                <span>
+                  <b>Dental Clinic by Dr. Gautam Roy</b>Ph-IV A, Golf Green Complex, Kolkata - 700 095
+                </span>
+              </p>
+              <p>
+                <Clock3 />
+                <span>
+                  <b>Evening Hours</b>Tuesday, Thursday, Saturday: 6:00 PM – 9:00 PM
+                </span>
+              </p>
+              <p>
+                <Phone />
+                <span>
+                  <b>Call us directly</b>
+                  <a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a>
+                </span>
+              </p>
+            </div>
+            <div className="hero-actions">
+              <a
+                className="button button-navy"
+                href="https://maps.google.com/?q=Golf+Green+Medical+Centre+Kolkata"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get directions <ArrowRight />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
       <footer>
         <div className="shell footer-grid">
           <div className="brand footer-brand">
@@ -627,24 +610,41 @@ export default function Page() {
               <ShieldCheck />
             </span>
             <span>
-              Dental Clinic <small>by Doc Gautam Roy</small>
+              Dental Clinic <small>by Dr. Gautam Roy</small>
             </span>
           </div>
           <p>
-            Thoughtful dental care for the whole family, right here in
-            Kalibazar.
+               <a
+          href="https://www.dynoflix.com"
+          target="_blank"
+          rel="noreferrer"
+         style={{
+    fontWeight: "800",
+    letterSpacing: "-0.02em",
+    background: "linear-gradient(135deg, #0d9488 0%, #2563eb 100%)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    textDecoration: "none",
+    pointerEvents: "auto",
+  }}
+        >
+          Developed and maintained by Dynoflix
+        </a>
+            
           </p>
           <div className="footer-links">
             <a href="#services">Services</a>
             <a href="#doctor">About Dr. Roy</a>
-            <a href="#faq">FAQ</a>
+            <a href="#location">Locations</a>
             <a href={`tel:${phone.replaceAll(" ", "")}`}>Contact</a>
           </div>
           <small className="copyright">
-            © 2025 Dental Clinic by Doc Gautam Roy. All rights reserved.
+            © 2025 Dental Clinic by Dr. Gautam Roy. All rights reserved.
           </small>
         </div>
       </footer>
+
+      {/* Floating WhatsApp Button */}
       <a
         className="floating-whatsapp"
         href={`https://wa.me/${whatsappNumber}`}
@@ -654,6 +654,8 @@ export default function Page() {
       >
         <WhatsAppIcon />
       </a>
+
+      {/* Mobile Sticky Bar */}
       <div className="mobile-bar">
         <a href={`tel:${phone.replaceAll(" ", "")}`}>
           <Phone /> Call clinic
@@ -663,6 +665,7 @@ export default function Page() {
         </button>
       </div>
 
+      {/* Booking Modal */}
       <AnimatePresence>
         {openBooking && (
           <motion.div
@@ -693,14 +696,15 @@ export default function Page() {
               <div className="eyebrow">Let&apos;s find your slot</div>
               <h2 id="booking-title">Book your visit on WhatsApp.</h2>
               <p>
-                Share a few details and we&apos;ll help confirm the best time
-                for you.
+                Share a few details and we&apos;ll help confirm your slot.
               </p>
+
               <form onSubmit={submitBooking}>
                 <label>
                   Patient full name
                   <input required name="name" placeholder="Your name" />
                 </label>
+
                 <label>
                   Phone number
                   <input
@@ -710,6 +714,7 @@ export default function Page() {
                     placeholder="+91 00000 00000"
                   />
                 </label>
+
                 <label>
                   Reason for visit
                   <select
@@ -726,22 +731,113 @@ export default function Page() {
                     ))}
                   </select>
                 </label>
-                <div className="form-row">
-                  <label>
-                    Preferred date
-                    <input required name="date" type="date" />
+
+                {/* SLOT PICKER */}
+                <div
+                  className="booking-slot-picker"
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "12px",
+                    margin: "12px 0",
+                  }}
+                >
+                  {/* 1. DATE PICKER */}
+                  <label style={{ fontWeight: "600", fontSize: "14px" }}>
+                    Preferred Date
+                    <input
+                      required
+                      name="date"
+                      type="date"
+                      value={selectedDate}
+                      style={{
+                        width: "100%",
+                        padding: "8px",
+                        marginTop: "4px",
+                        borderRadius: "6px",
+                        border: "1px solid #ccc",
+                      }}
+                      onChange={(e) => {
+                        setSelectedDate(e.target.value);
+                        setSelectedTime("");
+                      }}
+                    />
                   </label>
-                  <label>
-                    Preferred slot
-                    <select required name="slot">
-                      <option>Morning (9 AM – 1 PM)</option>
-                      <option>Evening (4 PM – 8 PM)</option>
-                    </select>
-                  </label>
+
+                  {/* AUTOMATIC CLINIC & DAY DETECTED BADGE */}
+                  {selectedDate && (
+                    <div
+                      style={{
+                        padding: "10px",
+                        borderRadius: "8px",
+                        background: "#f0fdf4",
+                        border: "1px solid #bbf7d0",
+                        fontSize: "13px",
+                      }}
+                    >
+                      <b style={{ color: "#166534" }}>🗓️ Day: {dayName}</b> (Evening 6 PM – 9 PM)
+                      <br />
+                      <strong style={{ color: "#0d9488" }}>🏥 Clinic Location: {clinicName}</strong>
+                      <br />
+                      <span style={{ color: "#64748b", fontSize: "11px" }}>{clinicAddress}</span>
+                    </div>
+                  )}
+
+                  {/* 2. EXACT EVENING TIME CHIPS */}
+                  {selectedDate && (
+                    <div>
+                      <label
+                        style={{
+                          fontWeight: "600",
+                          fontSize: "14px",
+                          display: "block",
+                          marginBottom: "6px",
+                        }}
+                      >
+                        Select Time Slot
+                      </label>
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: "repeat(3, 1fr)",
+                          gap: "6px",
+                        }}
+                      >
+                        {eveningTimes.map((time) => (
+                          <button
+                            key={time}
+                            type="button"
+                            onClick={() => setSelectedTime(time)}
+                            style={{
+                              padding: "6px",
+                              borderRadius: "4px",
+                              border:
+                                selectedTime === time
+                                  ? "2px solid #0d9488"
+                                  : "1px solid #ddd",
+                              background:
+                                selectedTime === time ? "#0d9488" : "#fff",
+                              color: selectedTime === time ? "#fff" : "#333",
+                              fontSize: "12px",
+                              cursor: "pointer",
+                            }}
+                          >
+                            {time}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
+
                 <button
                   className="button button-green button-large"
                   type="submit"
+                  disabled={!selectedDate || !selectedTime}
+                  style={{
+                    opacity: (!selectedDate || !selectedTime) ? 0.6 : 1,
+                    cursor: (!selectedDate || !selectedTime) ? "not-allowed" : "pointer",
+                  }}
                 >
                   Continue to WhatsApp <WhatsAppIcon />
                 </button>
@@ -778,9 +874,8 @@ function BookingCard({ onBook }: { onBook: (service?: string) => void }) {
       </label>
       <label>
         Preferred time slot
-        <select>
-          <option>Morning · 9 AM – 1 PM</option>
-          <option>Evening · 4 PM – 8 PM</option>
+        <select disabled>
+          <option>Evening · 6 PM – 9 PM</option>
         </select>
       </label>
       <button
