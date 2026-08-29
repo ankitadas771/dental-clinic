@@ -226,12 +226,12 @@ export default function Page() {
           <a href="#top" className="brand">
             <img 
     src="/logo2.png" 
-    alt="GR Dental Care Logo" 
+    alt="G.R. Dental Care Logo" 
     style={{ height: "48px", width: "auto", objectFit: "contain" }} 
   />
           
             <span>
-              GR Dental Care <small>by Dr. Gautam Roy</small>
+              G.R. DENTAL CARE <small>by Dr. Gautam Roy</small>
             </span>
           </a>
           <nav
@@ -616,7 +616,7 @@ export default function Page() {
   />
         
             <span>
-              GR Dental Care <small>by Dr. Gautam Roy</small>
+              G.R. DENTAL CLINIC <small>by Dr. Gautam Roy</small>
             </span>
           </div>
           <p>
