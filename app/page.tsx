@@ -108,7 +108,7 @@ const faqs = [
   ],
   [
     "What is the consultation fee?",
-    "A first consultation is ₹500, which includes a thorough examination and treatment plan. We explain all costs before beginning treatment.",
+    "After a thorough examination and treatment plan. We explain all costs before beginning treatment.",
   ],
   [
     "How do you maintain sterilization?",
@@ -224,11 +224,14 @@ export default function Page() {
       <header className="site-header">
         <div className="shell nav-wrap">
           <a href="#top" className="brand">
-            <span className="brand-mark">
-              <ShieldCheck />
-            </span>
+            <img 
+    src="/logo2.png" 
+    alt="GR Dental Care Logo" 
+    style={{ height: "48px", width: "auto", objectFit: "contain" }} 
+  />
+          
             <span>
-              Dental Clinic <small>by Dr. Gautam Roy</small>
+              GR Dental Care <small>by Dr. Gautam Roy</small>
             </span>
           </a>
           <nav
@@ -275,7 +278,7 @@ export default function Page() {
                 style={{ transform: "scale(1.15)", transformOrigin: "center" }}
               />
               <span className="hero-photo-badge">
-                <ShieldCheck /> 25+ years of trusted care
+                <ShieldCheck /> 32+ years of trusted care
               </span>
             </div>
             <div className="hero-doctor-copy">
@@ -328,7 +331,7 @@ export default function Page() {
           <div>
             <Award />
             <span>
-              <b>25+ years</b>
+              <b>32+ years</b>
               <small>of trusted experience</small>
             </span>
           </div>
@@ -406,7 +409,7 @@ export default function Page() {
         <div className="shell doctor-grid">
           <div className="doctor-photo">
             <img
-              src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=85"
+              src="/drgautam.jpeg"
               alt="Dr. Gautam Roy"
             />
             <div className="photo-caption">
@@ -420,11 +423,11 @@ export default function Page() {
               Your Smile. <em>Our Responsibility.</em>
             </h2>
             <p>
-              Dr. Gautam Roy brings 25+ years of clinical experience. He practices in the evening at Kalibazar (Mrittika) and Golf Green Medical Centre.
+              Dr. Gautam Roy brings 32+ years of clinical experience. He practices in the evening at Kalibazar (Mrittika) and Golf Green Medical Centre.
             </p>
             <div className="credentials">
               <div>
-                <b>25+</b>
+                <b>32+</b>
                 <span>Years of experience</span>
               </div>
               <div>
@@ -606,11 +609,14 @@ export default function Page() {
       <footer>
         <div className="shell footer-grid">
           <div className="brand footer-brand">
-            <span className="brand-mark">
-              <ShieldCheck />
-            </span>
+                   <img 
+    src="/logo.png" 
+    alt="GR Dental Care Logo" 
+    style={{ height: "48px", width: "auto", objectFit: "contain" }} 
+  />
+        
             <span>
-              Dental Clinic <small>by Dr. Gautam Roy</small>
+              GR Dental Care <small>by Dr. Gautam Roy</small>
             </span>
           </div>
           <p>
