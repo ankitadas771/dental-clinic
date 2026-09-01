@@ -108,7 +108,7 @@ const faqs = [
   ],
   [
     "What is the consultation fee?",
-    "Consulsation fee starting from Rs. 500/-, After a thorough examination and treatment plan. We explain all costs before beginning treatment.",
+    "Consultation fee starting from Rs. 500/-, After a thorough examination and treatment plan. We explain all costs before beginning treatment.",
   ],
   [
     "How do you maintain sterilization?",
@@ -293,7 +293,7 @@ export default function Page() {
 </p>
 <p>
   <span style={{ color: '#0d9448' }}>
-    Fees starting just at ₹499.
+   Consultation fees starting at just ₹499.
   </span>
 </p>
               <div className="hero-actions">
