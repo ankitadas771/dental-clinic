@@ -108,7 +108,7 @@ const faqs = [
   ],
   [
     "What is the consultation fee?",
-    "After a thorough examination and treatment plan. We explain all costs before beginning treatment.",
+    "Consulsation fee starting from Rs. 500/-, After a thorough examination and treatment plan. We explain all costs before beginning treatment.",
   ],
   [
     "How do you maintain sterilization?",
@@ -288,9 +288,14 @@ export default function Page() {
               <h1>
                 Your Smile. <em>Our Responsibility.</em>
               </h1>
-              <p>
-                Thoughtful, painless dental care by Dr. Gautam Roy across two convenient locations in Garia and Golf Green.
-              </p>
+             <p>
+  Thoughtful, painless dental care by Dr. Gautam Roy across two convenient locations in Garia and Golf Green.
+</p>
+<p>
+  <span style={{ color: '#0d9448' }}>
+    Fees starting just at ₹499.
+  </span>
+</p>
               <div className="hero-actions">
                 <a
                   className="button button-outline button-large"
