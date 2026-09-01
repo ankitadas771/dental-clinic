@@ -506,27 +506,25 @@ export default function Page() {
       <section className="location-section" id="location">
         <div className="shell location-grid">
           <div className="map-placeholder overflow-hidden p-0 h-[380px] w-full rounded-2xl">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.3990277462754!2d88.38199327528658!3d22.451634637393024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02719662aa76a5%3A0xcd096aa9730d4f11!2sMrittika%2C%20Ramkrishna%20Nagar%20Rd%2C%20Pearabagan%2C%20Kamdahari%2C%20Rajpur%20Sonarpur%2C%20West%20Bengal%20700153!5e0!3m2!1sen!2sin!4v1787296495362!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
+         <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.3993478688953!2d88.3844625!3d22.4516226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02719a8fbace21%3A0x18d6f074c259bf3e!2sGR%20Dental%20Care!5e0!3m2!1sen!2sin!4v1788259760645!5m2!1sen!2sin"
+  width="100%"
+  height="100%"
+  style={{ border: 0 }}
+  allowFullScreen
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+/>
           </div>
 
           <div className="location-copy">
             <div className="eyebrow">Kalibazar Clinic</div>
-            <h2>Mrittika Clinic, Garia</h2>
+            <h2>G.R. Dental Care, Garia</h2>
             <div className="location-details">
               <p>
                 <MapPin />
                 <span>
-                  <b>Dental Clinic by Dr. Gautam Roy</b>Mrittika, Ramkrishna
-                  Nagar Rd, Pearabagan, Kamdahari, Rajpur Sonarpur, West Bengal
-                  700153
+                  <b>G.R. Dental care by Dr. Gautam Roy</b>GR Dental Care, 84 Purbapara, Rabindra Nagar, Ramkrishna Nagar Rd, Laskarpur, Pearabagan, Kamdahari, Rajpur Sonarpur, Kolkata, West Bengal 700153
                 </span>
               </p>
               <p>
@@ -544,12 +542,12 @@ export default function Page() {
               </p>
             </div>
             <div className="hero-actions">
-              <a
-                className="button button-navy"
-                href="https://www.google.com/maps/place/Mrittika,+Ramkrishna+Nagar+Rd,+Pearabagan,+Kamdahari,+Rajpur+Sonarpur,+West+Bengal+700153/@22.4516346,88.3819933,17z"
-                target="_blank"
-                rel="noreferrer"
-              >
+           <a
+  className="button button-navy"
+  href="https://www.google.com/maps/place/GR+Dental+Care/@22.4516226,88.3844625,17z"
+  target="_blank"
+  rel="noreferrer"
+>
                 Get directions <ArrowRight />
               </a>
             </div>
